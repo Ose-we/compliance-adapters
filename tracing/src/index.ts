@@ -431,7 +431,7 @@ export class DefaultTracer implements Tracer {
       return undefined;
     }
     const traceState = normalizeTraceState(tracestate);
-    const sampled = parts[3] === '01';
+    const sampled = (Number.parseInt(parts[3], 16) & 0x01) === 1;
     return traceState
       ? { traceId: parts[1], spanId: parts[2], traceState, sampled }
       : { traceId: parts[1], spanId: parts[2], sampled };
@@ -628,7 +628,7 @@ class OtelTracerAdapter implements Tracer {
       return undefined;
     }
     const traceState = normalizeTraceState(tracestate);
-    const sampled = parts[3] === '01';
+    const sampled = (Number.parseInt(parts[3], 16) & 0x01) === 1;
     return traceState
       ? { traceId: parts[1], spanId: parts[2], traceState, sampled }
       : { traceId: parts[1], spanId: parts[2], sampled };

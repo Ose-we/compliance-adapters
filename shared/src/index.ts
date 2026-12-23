@@ -275,7 +275,7 @@ export async function resolveFederationAddress(
     });
   }
 
-  const lookupUrl = new URL('/federation', serverBase);
+  const lookupUrl = new URL(serverBase.toString());
   lookupUrl.searchParams.set('type', 'name');
   lookupUrl.searchParams.set('q', normalized);
 
